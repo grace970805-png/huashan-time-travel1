@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>華山時光旅行：從百年酒廠到永續未來</title>
+<style>
+:root{--brick:#9B3A2A;--brick2:#7A2B1E;--cream:#F6EEDC;--paper:#FFFaf0;--brown:#3E2A20;--gold:#C98B2B;--ok:#2F6B3F;--okbg:#E3F0DF;--no:#8A2A1D;--nobg:#F8E1DA;--stage:#9B3A2A}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Noto Serif TC","Songti TC","PMingLiU",Georgia,serif;color:var(--brown);font-size:18px;line-height:1.75;background-color:var(--cream);
+background-image:linear-gradient(rgba(62,42,32,.07) 2px,transparent 2px),linear-gradient(90deg,rgba(62,42,32,.05) 2px,transparent 2px);background-size:64px 32px,128px 32px}
+button,textarea{font:inherit}
+header.top{background:var(--brown);color:var(--cream);padding:10px 16px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+header.top b{font-size:1rem;letter-spacing:.05em}
+header.top nav button{background:none;border:1px solid var(--gold);color:var(--cream);border-radius:6px;padding:6px 12px;cursor:pointer;margin-left:6px;min-height:40px}
+main{max-width:820px;margin:0 auto;padding:20px 16px 60px}
+.hero{background:linear-gradient(180deg,rgba(62,42,32,.0),rgba(62,42,32,.0)),var(--brick);color:var(--paper);border-radius:6px;padding:36px 22px 0;text-align:center;overflow:hidden;position:relative;border-bottom:8px solid var(--brown)}
+.hero h1{font-size:clamp(1.9rem,7vw,3rem);line-height:1.25;margin:.2em 0;letter-spacing:.08em}
+.hero h1 small{display:block;font-size:.5em;letter-spacing:.04em;font-weight:500;margin-top:.4em}
+.hero p.sub{max-width:34em;margin:.6em auto 1em}
+.skyline{display:block;width:100%;height:auto;margin-top:12px}
+.card{background:var(--paper);border:2px solid var(--brown);border-radius:6px;padding:20px;margin:18px 0;box-shadow:5px 5px 0 var(--brown)}
+.card h2{margin:.1em 0 .4em;color:var(--brick);font-size:1.4rem}
+.quote{border-left:6px solid var(--gold);padding-left:14px;font-size:1.05rem}
+.btn{display:inline-block;background:var(--gold);color:var(--brown);border:3px solid var(--brown);border-radius:6px;font-weight:700;font-size:1.2rem;padding:12px 28px;cursor:pointer;min-height:52px;box-shadow:4px 4px 0 var(--brown);transition:transform .1s}
+.btn:hover{transform:translate(-2px,-2px)}
+.btn:active{transform:translate(2px,2px);box-shadow:none}
+.btn.alt{background:var(--paper)}
+.btn.brick{background:var(--brick);color:var(--paper)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:14px}
+:focus-visible{outline:4px solid #1B5FA8;outline-offset:3px}
+.rules{padding-left:1.2em;margin:.3em 0}
+.stagelist{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-top:10px}
+.stagelist div{border:2px dashed var(--brick);border-radius:6px;padding:8px 12px;background:#fff}
+.bar{height:16px;background:#E5D6BB;border:2px solid var(--brown);border-radius:10px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--stage);transition:width .5s}
+.meta{display:flex;justify-content:space-between;font-weight:700;margin:6px 0 10px;flex-wrap:wrap}
+.qwrap{border:3px solid var(--brown);border-radius:6px;overflow:hidden;background:var(--paper);box-shadow:5px 5px 0 var(--brown);margin-top:14px}
+.qhead{background:var(--stage);color:#fff;padding:14px 18px;display:flex;align-items:center;gap:14px;background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.07) 0 2px,transparent 2px 40px)}
+.qhead .ico{font-size:2.6rem;line-height:1}
+.qhead h3{margin:0;font-size:1.15rem}
+.qbody{padding:18px}
+.qbody h2{font-size:1.35rem;margin:0 0 14px;line-height:1.5}
+.opt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;background:#fff;border:3px solid var(--brown);border-radius:6px;padding:12px 14px;margin:10px 0;cursor:pointer;color:var(--brown);min-height:56px}
+.opt:hover:not(:disabled){background:#FBF0D8}
+.opt .l{flex:none;width:2em;height:2em;border-radius:50%;background:var(--brown);color:var(--cream);display:grid;place-items:center;font-weight:700}
+.opt:disabled{cursor:default}
+.opt.right{background:var(--okbg);border-color:var(--ok)}
+.opt.right .l{background:var(--ok)}
+.opt.wrong{background:var(--nobg);border-color:var(--no)}
+.opt.wrong .l{background:var(--no)}
+.opt.dim{opacity:.6}
+.fb{margin-top:14px;border-radius:6px;padding:14px 16px;border:2px solid}
+.fb.ok{background:var(--okbg);border-color:var(--ok)}
+.fb.no{background:var(--nobg);border-color:var(--no)}
+.fb strong{display:block;font-size:1.2rem}
+.pop{display:inline-block;animation:pop .6s ease}
+@keyframes pop{0%{transform:scale(.2) rotate(-20deg);opacity:0}60%{transform:scale(1.4) rotate(8deg)}100%{transform:scale(1);opacity:1}}
+.confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:50}
+.confetti i{position:absolute;top:-20px;font-style:normal;font-size:1.6rem;animation:fall 1.8s ease-in forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(540deg);opacity:.2}}
+.big{font-size:3.4rem;font-weight:800;color:var(--brick);line-height:1.1}
+.badge{display:inline-block;background:var(--brick);color:var(--paper);padding:6px 18px;border-radius:30px;font-size:1.3rem;font-weight:700;margin:6px 0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;text-align:center;margin:14px 0}
+.stats div{background:#fff;border:2px solid var(--brown);border-radius:6px;padding:8px 4px}
+.stats b{display:block;font-size:1.7rem;color:var(--brick)}
+.row{display:flex;align-items:center;gap:10px;margin:8px 0;flex-wrap:wrap}
+.row span.n{flex:1 1 150px}
+.row .bar{flex:2 1 140px}
+.sum li{margin:.4em 0}
+textarea{width:100%;min-height:110px;border:3px solid var(--brown);border-radius:6px;padding:10px;background:#fff;color:var(--brown)}
+.thanks{color:var(--ok);font-weight:700;margin-top:8px}
+.center{text-align:center}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--brown);color:var(--cream);padding:10px 20px;border-radius:30px;z-index:60}
+footer{text-align:center;padding:20px;font-size:.9rem;background:var(--brown);color:var(--cream)}
+.hidden{display:none}
+@media(max-width:520px){body{font-size:17px}.big{font-size:2.8rem}.btn{width:100%;text-align:center}.qhead .ico{font-size:2.2rem}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top"><b>🏭 華山時光旅行</b><nav><button onclick="go('home')">首頁</button><button onclick="go('action')">我們的永續行動</button></nav></header>
+<main id="app" aria-live="polite"></main>
+<footer>SDG 4 優質教育・高中生專題成果｜華山1914文化創意產業園區</footer>
+
+<script>
+const STAGES=[
+{name:"第一關：華山的歷史探索",short:"歷史探索",ico:"🏭",color:"#9B3A2A",msg:"你已經踏進華山的時光隧道了，繼續往前走！"},
+{name:"第二關：環保生活小知識",short:"環保生活",ico:"♻️",color:"#2F6B3F",msg:"生活裡的小習慣，就是最實在的環保行動！"},
+{name:"第三關：建築與環境永續",short:"建築永續",ico:"🧱",color:"#7A4A22",msg:"老建築也能有新生命，你越來越懂永續了！"},
+{name:"第四關：優質教育與平等",short:"優質教育",ico:"📚",color:"#2A5C8A",msg:"最後一關完成！你已經走完整趟旅程。"}];
+const Q=[
+{s:0,q:"華山1914文化創意產業園區的前身是什麼？",o:["台北火車站","台北酒廠","台北糖廠","台北製紙廠"],a:1,e:"華山前身為台北酒廠，早期從事釀酒生產，後來經過空間活化，轉型成為今天的文化創意園區。"},
+{s:0,q:"台北酒廠於哪一年遷廠？",o:["1960年","1975年","1987年","2002年"],a:2,e:"1987年台北酒廠遷廠，原本的工業空間逐漸轉型，成為文化與藝術活動的重要場域。"},
+{s:1,q:"下列哪一種行為最符合資源永續利用？",o:["使用一次性餐具","將還能使用的物品直接丟掉","重複使用購物袋","每次購物都拿新的塑膠袋"],a:2,e:"重複使用購物袋可以減少一次性用品的消耗，降低垃圾產生。"},
+{s:1,q:"如果想減少日常生活中的能源浪費，以下哪個做法比較適合？",o:["離開教室不關燈","電器不用時關閉電源","白天開燈並拉上窗簾","冷氣開啟時同時打開門窗"],a:1,e:"減少不必要的用電，可以降低能源消耗，也有助於減少溫室氣體排放。"},
+{s:2,q:"保留華山的老建築，而不是全部拆除重建，有什麼好處？",o:["保留歷史文化與建築特色","增加建築垃圾","浪費更多建築材料","讓歷史消失"],a:0,e:"保留並活化老建築，可以延續歷史文化，也能減少全面拆除重建所產生的資源浪費。"},
+{s:2,q:"華山將舊酒廠改造成文化創意園區，這種做法最符合哪種概念？",o:["一次性消費","資源再利用","大量拆除重建","增加建築廢棄物"],a:1,e:"透過舊空間活化再利用，讓原本閒置的建築重新發揮價值，這也是永續發展的重要概念。"},
+{s:3,q:"SDG 4「優質教育」最重要的核心精神是什麼？",o:["只有成績優異的人才能接受教育","每個人都應有公平且優質的學習機會","教育只限於學校課堂","只有成年人需要學習"],a:1,e:"優質教育強調公平、包容的學習機會，讓不同年齡、背景及需求的人都能獲得教育資源。"},
+{s:3,q:"如果想讓更多民眾了解環保知識，哪種方式最符合優質教育的精神？",o:["使用艱深的專業術語","只讓特定人士參與","用簡單圖文及互動活動傳遞知識","不提供任何解說"],a:2,e:"讓知識容易理解、容易取得，才能讓更多人有機會學習並將知識應用在生活中。"}];
+const L=["A","B","C","D"];
+const KEY="huashan_quiz_v1";
+let S={page:"home",i:0,ans:[null,null,null,null,null,null,null,null],fb:""};
+try{const r=JSON.parse(localStorage.getItem(KEY));if(r&&Array.isArray(r.ans)&&r.ans.length===8)S=Object.assign(S,r)}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+const $=id=>document.getElementById(id);
+const app=document.getElementById("app");
+function score(){return S.ans.reduce((t,a,i)=>t+(a!==null&&a===Q[i].a?10:0),0)}
+function correct(){return S.ans.filter((a,i)=>a!==null&&a===Q[i].a).length}
+function stageScore(s){let t=0,c=0;Q.forEach((q,i)=>{if(q.s===s){c++;if(S.ans[i]===q.a)t+=10}});return[t,c*10]}
+function go(p){S.page=p;save();render();window.scrollTo(0,0)}
+function title(sc){return sc>=80?"永續知識達人":sc>=50?"環保行動探索家":"永續新手探險家"}
+function titleMsg(sc){return sc>=80?"你對華山與永續都很熟悉，太厲害了！":sc>=50?"你已經掌握不少環保知識，持續探索會更棒！":"每一次探索都是學習的開始，歡迎再玩一次，一定會有新發現！"}
+function start(fresh){if(fresh){S={page:"quiz",i:0,ans:Array(8).fill(null),fb:S.fb}}else S.page="quiz";save();render();window.scrollTo(0,0)}
+const skyline='<svg class="skyline" viewBox="0 0 800 120" role="img" aria-label="華山老酒廠的紅磚廠房與煙囪剪影" preserveAspectRatio="xMidYMax slice"><g fill="#3E2A20"><rect x="0" y="95" width="800" height="25"/><rect x="40" y="55" width="150" height="45"/><path d="M40 55l35-22h80l35 22z"/><rect x="230" y="20" width="26" height="80"/><rect x="226" y="14" width="34" height="9"/><rect x="290" y="60" width="200" height="40"/><path d="M290 60l30-20h140l30 20z"/><rect x="540" y="38" width="22" height="62"/><rect x="536" y="32" width="30" height="8"/><rect x="600" y="62" width="170" height="38"/><path d="M600 62l25-18h120l25 18z"/></g><g fill="#F6EEDC" opacity=".85"><rect x="60" y="68" width="14" height="18"/><rect x="95" y="68" width="14" height="18"/><rect x="130" y="68" width="14" height="18"/><rect x="320" y="70" width="14" height="16"/><rect x="360" y="70" width="14" height="16"/><rect x="400" y="70" width="14" height="16"/><rect x="440" y="70" width="14" height="16"/><rect x="630" y="72" width="14" height="16"/><rect x="670" y="72" width="14" height="16"/><rect x="710" y="72" width="14" height="16"/></g></svg>';
+
+function home(){const done=S.ans.filter(a=>a!==null).length;
+return `<section class="hero"><div style="font-size:2.4rem" aria-hidden="true">🏭 🧱 🌿</div>
+<h1>華山時光旅行<small>從百年酒廠到永續未來</small></h1>
+<p class="sub">認識華山的歷史，探索環境永續，讓每個人都能輕鬆學習環保知識。</p>
+<div class="btns" style="margin-bottom:8px"><button class="btn" onclick="${done>0&&done<8?'start(false)':'start(true)'}">${done>0&&done<8?'繼續探索（已完成 '+done+'/8 題）':'開始探索'}</button>${done>0&&done<8?'<button class="btn alt" onclick="start(true)">重新開始</button>':''}</div>
+${skyline}</section>
+<div class="card"><p class="quote">一座老酒廠，如何成為今天的文化創意園區？從華山的歷史出發，一起探索環境永續的秘密！只需要幾分鐘，就能學習生活中的環保知識，讓永續理念走進每個人的生活。</p></div>
+<div class="card"><h2>🏛 認識華山1914</h2><p>華山1914文化創意產業園區位於台北市，前身是台北酒廠。老廠房經過活化，如今是展覽、表演與創意交流的空間，也是「老建築新生命」的最佳範例。</p></div>
+<div class="card"><h2>🎓 活動理念：SDG 4 優質教育</h2><p>聯合國永續發展目標 SDG 4 強調「確保公平、包容的優質教育，促進終身學習」。我們用簡單、有趣的問答，讓不同年齡與背景的人都能輕鬆認識環境知識。</p></div>
+<div class="card"><h2>🎮 闖關規則</h2><ul class="rules"><li>共 <b>8 題</b>，分成 <b>4 個關卡</b>，每關 2 題。</li><li>每題四選一，選完立刻知道答案與解說。</li><li>答對 <b>+10 分</b>，答錯不扣分，慢慢學就好。</li></ul>
+<div class="stagelist">${STAGES.map(s=>`<div>${s.ico} ${s.short}</div>`).join("")}</div>
+<div class="btns"><button class="btn brick" onclick="${done>0&&done<8?'start(false)':'start(true)'}">${done>0&&done<8?'繼續探索':'開始探索'}</button></div></div>`}
+
+function quiz(){const q=Q[S.i],st=STAGES[q.s],a=S.ans[S.i],ans=a!==null,pct=Math.round((S.i+(ans?1:0))/8*100);
+return `<div style="--stage:${st.color}"><div class="meta"><span>第 ${S.i+1} / 8 題</span><span>目前 ${score()} 分</span></div>
+<div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}" aria-label="答題進度"><i style="width:${pct}%"></i></div>
+<div class="qwrap"><div class="qhead"><span class="ico" aria-hidden="true">${st.ico}</span><h3>${st.name}</h3></div>
+<div class="qbody"><h2>${q.q}</h2>
+${q.o.map((t,k)=>{let c="opt";if(ans){if(k===q.a)c+=" right";else if(k===a)c+=" wrong";else c+=" dim"}
+return `<button class="${c}" ${ans?"disabled":""} onclick="pick(${k})"><span class="l">${L[k]}</span><span>${t}</span>${ans&&k===q.a?'<span style="margin-left:auto">✔</span>':''}${ans&&k===a&&a!==q.a?'<span style="margin-left:auto">✖</span>':''}</button>`}).join("")}
+${ans?(a===q.a?`<div class="fb ok"><strong><span class="pop">🌟</span> 答對了！+10 分</strong>${q.e}</div>`:`<div class="fb no"><strong>差一點點！正確答案是 ${L[q.a]}. ${q.o[q.a]}</strong>${q.e}<br>沒關係，學到新知識就是收穫！💪</div>`)+`<div class="btns"><button class="btn brick" onclick="next()">${S.i%2===1?'看本關成績':'下一題'}</button></div>`:""}
+</div></div></div>`}
+
+function pick(k){if(S.ans[S.i]!==null)return;S.ans[S.i]=k;save();render();if(k===Q[S.i].a)burst();
+const f=document.querySelector(".fb");if(f)f.scrollIntoView({behavior:"smooth",block:"center"})}
+function next(){if(S.i%2===1)S.page="stage";else S.i++;save();render();window.scrollTo(0,0)}
+function stagePage(){const s=Math.floor(S.i/2),st=STAGES[s],[g,m]=stageScore(s);
+return `<div class="card center" style="--stage:${st.color}"><div style="font-size:3.5rem" aria-hidden="true">${st.ico}</div><h2>${st.name} 完成！</h2>
+<div class="big">${g} / ${m} 分</div><p>目前累積 <b>${score()}</b> 分</p><p class="quote" style="text-align:left">${st.msg}</p>
+<div class="bar" aria-hidden="true"><i style="width:${(s+1)*25}%;background:${st.color}"></i></div>
+<div class="btns"><button class="btn brick" onclick="afterStage()">${S.i>=7?'查看最終成績':'前往下一關'}</button></div></div>`}
+function afterStage(){if(S.i>=7)S.page="result";else{S.i++;S.page="quiz"}save();render();window.scrollTo(0,0);if(S.page==="result"&&score()>=50)burst()}
+
+function result(){const sc=score(),c=correct();
+return `<div class="card center"><div style="font-size:3rem" aria-hidden="true">🎉</div><h2>旅程完成！</h2><div class="big">${sc} 分</div>
+<div class="badge">🏅 ${title(sc)}</div><p>${titleMsg(sc)}</p>
+<div class="stats"><div><b>${sc}</b>總分</div><div><b>${c}/8</b>答對題數</div><div><b>${Math.round(c/8*100)}%</b>正確率</div></div></div>
+<div class="card"><h2>📊 各關卡表現</h2>${STAGES.map((s,i)=>{const[g,m]=stageScore(i);return `<div class="row" style="--stage:${s.color}"><span class="n">${s.ico} ${s.short}</span><div class="bar"><i style="width:${g/m*100}%"></i></div><b>${g}/${m}</b></div>`}).join("")}</div>
+<div class="card"><h2>📝 環保知識總整理</h2><ul class="sum"><li>🏭 華山前身是台北酒廠，1987年遷廠後轉型為文化創意園區。</li><li>♻️ 重複使用購物袋，減少一次性用品與垃圾。</li><li>🔌 電器不用就關電源，節能也減碳。</li><li>🧱 保留與活化老建築，能延續文化並減少拆除浪費。</li><li>🔁 舊空間再利用，是永續發展的重要概念。</li><li>📚 SDG 4：每個人都應有公平且優質的學習機會。</li><li>💡 用簡單圖文與互動傳遞知識，讓更多人學得會。</li></ul></div>
+<div class="card quote"><b>恭喜完成華山時光旅行！</b>真正的環保不只是答對題目，而是將今天學到的知識帶進生活。讓我們從每一個小小的行動開始，創造更永續的未來！</div>
+<div class="btns"><button class="btn brick" onclick="start(true)">重新挑戰</button><button class="btn" onclick="share()">分享給朋友</button><button class="btn alt" onclick="go('action')">我們的永續行動</button></div>`}
+
+function action(){return `<div class="card"><h2>🌱 我們的永續行動</h2><p>這是一群高中生，在華山1914實踐 SDG 4 優質教育的專題成果。</p></div>
+<div class="card"><h2>1. 什麼是 SDG 4？</h2><p>SDG 4 是聯合國永續發展目標之一，目標是確保公平、包容的優質教育，並促進每個人的終身學習。學習不只在學校，也可以在公園、展覽與日常生活中發生。</p></div>
+<div class="card"><h2>2. 讓不同年齡的人都能參與</h2><p>小朋友可以看圖示、點按鈕；長輩可以用大字與高對比畫面閱讀；一般民眾用手機幾分鐘就能完成。每一題都有解說，讓每個人都學得到。</p></div>
+<div class="card"><h2>3. 互動問答降低學習門檻</h2><p>用四選一取代長篇文字，答完立即得到回饋；答錯不扣分，並附上正確解說，讓人不怕犯錯、願意再試一次。</p></div>
+<div class="card"><h2>4. 把知識帶進生活</h2><ul class="rules"><li>出門帶購物袋與環保餐具。</li><li>離開房間隨手關燈、關電源。</li><li>珍惜老物件與老建築，支持再利用。</li><li>把今天學到的分享給家人朋友。</li></ul></div>
+<div class="card"><h2>💬 學習回饋</h2><label for="fb"><b>今天你學到了什麼環保知識？</b></label><textarea id="fb" placeholder="寫下你的收穫吧！">${(S.fb||"").replace(/</g,"&lt;")}</textarea>
+<div class="btns" style="justify-content:flex-start"><button class="btn brick" onclick="saveFb()">送出回饋</button></div><div id="thx" class="thanks" role="status"></div></div>
+<div class="btns"><button class="btn alt" onclick="go('home')">回到首頁</button></div>`}
+function saveFb(){S.fb=$("fb").value.trim();save();$("thx").textContent=S.fb?"🌿 謝謝你的分享！回饋已儲存在這支裝置上。":"請先寫下一點想法再送出喔。"}
+
+function share(){const t="我完成了《華山時光旅行》環境教育闖關，獲得「"+title(score())+"」！一起來挑戰吧！";const u=location.href.split("#")[0];
+if(navigator.share){navigator.share({title:document.title,text:t,url:u}).catch(()=>{})}
+else if(navigator.clipboard){navigator.clipboard.writeText(t+" "+u).then(()=>toast("已複製分享文字，貼給朋友吧！"),()=>toast("請手動複製網址分享"))}
+else toast("請手動複製網址分享")}
+function toast(m){const d=document.createElement("div");d.className="toast";d.textContent=m;d.setAttribute("role","status");document.body.appendChild(d);setTimeout(()=>d.remove(),2500)}
+function burst(){if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;const c=document.createElement("div");c.className="confetti";c.setAttribute("aria-hidden","true");
+const e=["🌿","⭐","🍃","✨","🌸"];for(let i=0;i<24;i++){const s=document.createElement("i");s.textContent=e[i%5];s.style.left=Math.random()*100+"%";s.style.animationDelay=Math.random()*.5+"s";c.appendChild(s)}
+document.body.appendChild(c);setTimeout(()=>c.remove(),2600)}
+
+function render(){if(S.page==="quiz"&&S.i>7)S.i=7;
+app.innerHTML=S.page==="quiz"?quiz():S.page==="stage"?stagePage():S.page==="result"?result():S.page==="action"?action():home()}
+render();
+</script>
+</body>
+</html>
